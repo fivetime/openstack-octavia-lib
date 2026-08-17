@@ -1,0 +1,6 @@
+---
+features:
+  - |
+    Added the ``REDIRECT_SCHEME`` L7 policy action constant, allowing
+    provider drivers to support redirecting HTTP requests to HTTPS while
+    preserving the request path and query parameters.
