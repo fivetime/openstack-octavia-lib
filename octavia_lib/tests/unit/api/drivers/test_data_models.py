@@ -73,7 +73,8 @@ class TestProviderDataModels(base.TestCase):
             rules=[self.ref_l7rule],
             project_id=self.project_id,
             redirect_prefix='http://example.com',
-            redirect_http_code=301)
+            redirect_http_code=301,
+            reject_http_code=503)
 
         self.ref_listener = data_models.Listener(
             admin_state_up=True,
@@ -221,7 +222,8 @@ class TestProviderDataModels(base.TestCase):
                                   'redirect_url': '/test',
                                   'rules': [self.ref_l7rule_dict],
                                   'redirect_prefix': 'http://example.com',
-                                  'redirect_http_code': 301}
+                                  'redirect_http_code': 301,
+                                  'reject_http_code': 503}
 
         self.ref_lb_dict = {'project_id': self.project_id,
                             'flavor': {'cake': 'chocolate'},
@@ -503,6 +505,23 @@ class TestProviderDataModels(base.TestCase):
         lb_object = data_models.LoadBalancer.from_dict(self.ref_lb_dict)
 
         self.assertEqual(self.ref_lb, lb_object)
+
+    def test_l7policy_reject_http_code_unset(self):
+        policy = data_models.L7Policy.from_dict({'action': 'REJECT'})
+
+        self.assertIs(data_models.Unset, policy.reject_http_code)
+        self.assertNotIn('reject_http_code', policy.to_dict())
+        self.assertIsNone(
+            policy.to_dict(render_unsets=True)['reject_http_code'])
+
+    def test_l7policy_reject_http_code_round_trip(self):
+        for code in (None, 404, 500):
+            with self.subTest(code=code):
+                policy_dict = {'action': 'REJECT', 'reject_http_code': code}
+                policy = data_models.L7Policy.from_dict(policy_dict)
+
+                self.assertEqual(code, policy.reject_http_code)
+                self.assertEqual(policy_dict, policy.to_dict())
 
     def test_unset_bool(self):
         self.assertFalse(data_models.Unset)
