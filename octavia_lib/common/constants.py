@@ -89,6 +89,14 @@ SUPPORTED_L7POLICY_ACTIONS = (L7POLICY_ACTION_REJECT,
                               L7POLICY_ACTION_REDIRECT_PREFIX,
                               L7POLICY_ACTION_REDIRECT_SCHEME)
 
+# What an L7 policy can do with a header of the requests it matches
+L7POLICY_HEADER_SET = 'SET'
+L7POLICY_HEADER_ADD = 'ADD'
+L7POLICY_HEADER_REMOVE = 'REMOVE'
+SUPPORTED_L7POLICY_HEADER_OPERATIONS = (L7POLICY_HEADER_SET,
+                                        L7POLICY_HEADER_ADD,
+                                        L7POLICY_HEADER_REMOVE)
+
 L7RULE_COMPARE_TYPE_REGEX = 'REGEX'
 L7RULE_COMPARE_TYPE_STARTS_WITH = 'STARTS_WITH'
 L7RULE_COMPARE_TYPE_ENDS_WITH = 'ENDS_WITH'
@@ -275,6 +283,8 @@ REDIRECT_HTTP_CODE = 'redirect_http_code'
 REDIRECT_POOL_ID = 'redirect_pool_id'
 REDIRECT_PREFIX = 'redirect_prefix'
 REDIRECT_URL = 'redirect_url'
+REJECT_HTTP_CODE = 'reject_http_code'
+REQUEST_HEADERS = 'request_headers'
 RISE_THRESHOLD = 'rise_threshold'
 RULES = 'rules'
 SESSION_PERSISTENCE = 'session_persistence'

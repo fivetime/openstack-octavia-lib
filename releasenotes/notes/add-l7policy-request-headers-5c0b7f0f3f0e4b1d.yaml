@@ -1,0 +1,7 @@
+---
+features:
+  - |
+    Added ``request_headers`` to the L7Policy provider data model: an ordered
+    list of dictionaries with the keys ``operation`` (``SET``, ``ADD`` or
+    ``REMOVE``), ``name`` and, except for ``REMOVE``, ``value``. Providers
+    apply them to the requests that a ``REDIRECT_TO_POOL`` policy forwards.

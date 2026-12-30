@@ -1,0 +1,7 @@
+---
+features:
+  - |
+    Added ``reject_http_code`` to the L7Policy provider data model.
+    Providers can use this field to select the HTTP response status for the
+    ``REJECT`` action. An unset value leaves the setting unchanged on update,
+    while ``None`` selects the default response status of 403.
