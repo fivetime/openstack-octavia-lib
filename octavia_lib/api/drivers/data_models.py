@@ -293,7 +293,8 @@ class L7Policy(BaseDataModel):
                  l7policy_id=Unset, listener_id=Unset, name=Unset,
                  position=Unset, redirect_pool_id=Unset, redirect_url=Unset,
                  rules=Unset, redirect_prefix=Unset, redirect_http_code=Unset,
-                 project_id=Unset, reject_http_code=Unset):
+                 project_id=Unset, reject_http_code=Unset,
+                 request_headers=Unset):
 
         self.action = action
         self.admin_state_up = admin_state_up
@@ -309,6 +310,7 @@ class L7Policy(BaseDataModel):
         self.redirect_http_code = redirect_http_code
         self.project_id = project_id
         self.reject_http_code = reject_http_code
+        self.request_headers = request_headers
 
     def __str__(self):
         return (f"L7Policy(l7policy_id="

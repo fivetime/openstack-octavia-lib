@@ -494,6 +494,8 @@ class TestProviderDataModels(base.TestCase):
         ref_lb_dict_with_listener['pools'] = None
         ref_lb_dict_with_listener['name'] = None
         ref_lb_dict_with_listener['additional_vips'] = None
+        ref_lb_dict_with_listener['listeners'][0]['l7policies'][0][
+            'request_headers'] = None
 
         ref_lb_converted_to_dict = ref_lb.to_dict(recurse=True,
                                                   render_unsets=True)
@@ -522,6 +524,18 @@ class TestProviderDataModels(base.TestCase):
 
                 self.assertEqual(code, policy.reject_http_code)
                 self.assertEqual(policy_dict, policy.to_dict())
+
+    def test_l7policy_request_headers(self):
+        policy = data_models.L7Policy.from_dict(
+            {'action': 'REDIRECT_TO_POOL'})
+        self.assertIs(data_models.Unset, policy.request_headers)
+
+        headers = [{'operation': 'SET', 'name': 'X-Env', 'value': 'blue'},
+                   {'operation': 'REMOVE', 'name': 'X-Debug'}]
+        policy = data_models.L7Policy.from_dict(
+            {'action': 'REDIRECT_TO_POOL', 'request_headers': headers})
+        self.assertEqual(headers,
+                         policy.to_dict(recurse=True)['request_headers'])
 
     def test_unset_bool(self):
         self.assertFalse(data_models.Unset)
